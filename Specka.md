@@ -1,4 +1,4 @@
-# Ritmarijum, detektor i generator ritmova
+# Ritmarium, detektor i generator ritmova
 
 ## 1. Glazbeni identitet i svrha
 
@@ -7,7 +7,7 @@ Inspiracija: Dead Can Dance, Tool, Hadouk Trio, Anouar Brahem, René Aubry.
 
 **Zvučna paleta:** okvirni bubnjevi (bendir, bodhrán, tar, riq), glinene i ručne udaraljke (udu, darabuka, cajon).
 
-Ritmarijum je isključivo **ritmički** alat i ne proizvodi zvuk. Generira MIDI note koje sviraju instrumenti iza njega (Bitwig Drum Machine, Sampler). Melodijske udaraljke i generiranje visine tona nisu dio opsega.
+Ritmarium je isključivo **ritmički** alat i ne proizvodi zvuk. Generira MIDI note koje sviraju instrumenti iza njega (Bitwig Drum Machine, Sampler). Melodijske udaraljke i generiranje visine tona nisu dio opsega.
 
 **Temeljno načelo:** ritam je osnova glazbe. Tempo i mjera dolaze iz odsviranog ritma, a projekt u Bitwigu prilagođava se njima, a ne obrnuto.
 

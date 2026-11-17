@@ -1,4 +1,4 @@
-# Ritmarijum
+# Ritmarium
 
 MIDI Note FX plugin (CLAP + VST3) za Bitwig Studio koji generira organske, aksak i poliritmičke ritmove. Cijela specifikacija je u [Specka.md](Specka.md).
 
@@ -14,18 +14,48 @@ tests/        testovi jezgre
 
 ## Preduvjeti (MacBook Air 2017, Monterey 12.7.6)
 
-1. **Xcode 14.2** (zadnji koji radi na Monterey) ili barem Command Line Tools: `xcode-select --install`
-2. **CMake ≥ 3.22**: instalacijski paket s [cmake.org](https://cmake.org/download/); zatim u terminalu
-   `sudo "/Applications/CMake.app/Contents/bin/cmake-gui" --install`
-3. **Git** (dolazi s Command Line Tools).
+Aplikacija Xcode **nije potrebna**. Dovoljni su Appleovi **Command Line Tools** (kompajler `clang`, linker, macOS SDK i `git`) te CMake.
 
-Prvi build preuzima JUCE 8.0.4 i clap-juce-extensions pa treba internet.
+### 1. Command Line Tools
+
+```sh
+xcode-select --install
+```
+
+Otvorit će se prozor za instalaciju. Nakon instalacije provjerite:
+
+```sh
+xcode-select -p      # treba ispisati /Library/Developer/CommandLineTools
+clang --version      # Apple clang 14.x
+git --version
+```
+
+Ako `xcode-select --install` javi da paket nije dostupan, preuzmite **Command Line Tools for Xcode 14.2** s [developer.apple.com/download/all](https://developer.apple.com/download/all/). Za preuzimanje treba besplatan Apple ID. Verzija 14.2 je zadnja koja radi na Montereyu.
+
+### 2. CMake (≥ 3.22)
+
+Preuzmite instalacijski paket (`.dmg`) s [cmake.org/download](https://cmake.org/download/), prebacite CMake.app u Applications i dodajte naredbu `cmake` u terminal:
+
+```sh
+sudo "/Applications/CMake.app/Contents/bin/cmake-gui" --install
+cmake --version
+```
+
+### Napomene
+
+- Prvi build preuzima JUCE 8.0.4 i clap-juce-extensions pa treba internet.
+- Build koristi zadani CMake generator (Unix Makefiles). **Nemojte** dodavati `-G Xcode`, jer on traži aplikaciju Xcode.
+- Na iMacu 2013 ne treba ništa od ovoga. Tamo se samo kopiraju gotovi pluginovi.
 
 ## Build
 
 ```sh
+# kod s GitHuba (prvi put); kasnije samo: git pull
+git clone https://github.com/pfmep/Ritmarium.git
+cd Ritmarium
+
 # samo testovi jezgre (brzo, bez JUCE-a)
-cmake -B build-tests -DRITMARIJUM_BUILD_PLUGIN=OFF
+cmake -B build-tests -DRITMARIUM_BUILD_PLUGIN=OFF
 cmake --build build-tests -j4
 ctest --test-dir build-tests --output-on-failure
 
@@ -38,7 +68,7 @@ VST3 se nakon builda automatski kopira u `~/Library/Audio/Plug-Ins/VST3/`. CLAP 
 
 ```sh
 mkdir -p ~/Library/Audio/Plug-Ins/CLAP
-cp -R "$(find build -name 'Ritmarijum.clap' -maxdepth 5 | head -1)" ~/Library/Audio/Plug-Ins/CLAP/
+cp -R "$(find build -name 'Ritmarium.clap' -maxdepth 5 | head -1)" ~/Library/Audio/Plug-Ins/CLAP/
 ```
 
 Za brži razvoj na MacBook Airu može se graditi samo za Intel:
@@ -46,16 +76,16 @@ Za brži razvoj na MacBook Airu može se graditi samo za Intel:
 
 ### Prijenos na iMac 2013
 
-Kopirajte `Ritmarijum.clap` i `Ritmarijum.vst3` u iste mape na iMacu. Plugin nije potpisan, pa ga macOS može blokirati. U tom slučaju ukloni quarantine:
+Kopirajte `Ritmarium.clap` i `Ritmarium.vst3` u iste mape na iMacu. Plugin nije potpisan, pa ga macOS može blokirati. U tom slučaju ukloni quarantine:
 
 ```sh
-xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/CLAP/Ritmarijum.clap
-xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/Ritmarijum.vst3
+xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/CLAP/Ritmarium.clap
+xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/Ritmarium.vst3
 ```
 
 ## Korištenje u Bitwigu
 
-1. Na instrument traci s **Drum Machineom** dodajte *Ritmarijum* (CLAP) u Note FX lanac, ispred Drum Machinea.
+1. Na instrument traci s **Drum Machineom** dodajte *Ritmarium* (CLAP) u Note FX lanac, ispred Drum Machinea.
 2. Postavite takt projekta na mjeru ciklusa (zadano 7/8) i pokrenite transport.
 3. Parametri (generički prikaz, radijalni UI dolazi u fazi 5):
 

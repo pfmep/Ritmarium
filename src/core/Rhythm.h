@@ -1,6 +1,6 @@
 #pragma once
 
-// Ritmarijum: osnovni ritmički algoritmi (Euklid, rotacija, aksak grupiranje).
+// Ritmarium: osnovni ritmički algoritmi (Euklid, rotacija, aksak grupiranje).
 // Čisti C++17, bez JUCE-a i bez alokacija, pa je siguran za audio thread.
 
 #include <array>

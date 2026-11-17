@@ -8,10 +8,10 @@
 #include <atomic>
 #include <vector>
 
-class RitmarijumProcessor : public juce::AudioProcessor {
+class RitmariumProcessor : public juce::AudioProcessor {
 public:
-    RitmarijumProcessor();
-    ~RitmarijumProcessor() override = default;
+    RitmariumProcessor();
+    ~RitmariumProcessor() override = default;
 
     void prepareToPlay(double sampleRate, int samplesPerBlock) override;
     void releaseResources() override {}
@@ -82,5 +82,5 @@ private:
     static constexpr int kMidiChannel = 1;
     static constexpr double kJumpThresholdQuarters = 0.05;
 
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(RitmarijumProcessor)
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(RitmariumProcessor)
 };

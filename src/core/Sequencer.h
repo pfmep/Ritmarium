@@ -1,6 +1,6 @@
 #pragma once
 
-// Ritmarijum: generator ritma vezan uz poziciju transporta (u četvrtinkama, PPQ).
+// Ritmarium: generator ritma vezan uz poziciju transporta (u četvrtinkama, PPQ).
 // Bez JUCE-a i bez alokacija u process(), pa je siguran za audio thread.
 
 #include "core/Rhythm.h"

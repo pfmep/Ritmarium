@@ -36,9 +36,9 @@ int toInt(const std::atomic<float>* p) { return static_cast<int>(std::lround(p->
 
 } // namespace
 
-RitmarijumProcessor::RitmarijumProcessor()
+RitmariumProcessor::RitmariumProcessor()
     : AudioProcessor(BusesProperties())
-    , apvts(*this, nullptr, "Ritmarijum", createLayout())
+    , apvts(*this, nullptr, "Ritmarium", createLayout())
 {
     pCycle = apvts.getRawParameterValue("cyclePulses");
     pPulseUnit = apvts.getRawParameterValue("pulseUnit");
@@ -62,7 +62,7 @@ RitmarijumProcessor::RitmarijumProcessor()
     }
 }
 
-juce::AudioProcessorValueTreeState::ParameterLayout RitmarijumProcessor::createLayout()
+juce::AudioProcessorValueTreeState::ParameterLayout RitmariumProcessor::createLayout()
 {
     using namespace juce;
     const rit::Settings d = rit::defaultSettings();
@@ -113,7 +113,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout RitmarijumProcessor::createL
     return layout;
 }
 
-rit::Settings RitmarijumProcessor::readSettings() const
+rit::Settings RitmariumProcessor::readSettings() const
 {
     rit::Settings s = rit::defaultSettings();
     s.cyclePulses = toInt(pCycle);
@@ -136,7 +136,7 @@ rit::Settings RitmarijumProcessor::readSettings() const
     return s;
 }
 
-void RitmarijumProcessor::prepareToPlay(double sr, int)
+void RitmariumProcessor::prepareToPlay(double sr, int)
 {
     sampleRate = sr > 0.0 ? sr : 44100.0;
     events.clear();
@@ -149,7 +149,7 @@ void RitmarijumProcessor::prepareToPlay(double sr, int)
     sequencer.reset(0.0);
 }
 
-void RitmarijumProcessor::flushOffsUntil(juce::MidiBuffer& out, juce::int64 untilExclusive, int clampTo)
+void RitmariumProcessor::flushOffsUntil(juce::MidiBuffer& out, juce::int64 untilExclusive, int clampTo)
 {
     for (auto it = pendingOffs.begin(); it != pendingOffs.end();) {
         if (it->samplePos < untilExclusive) {
@@ -162,14 +162,14 @@ void RitmarijumProcessor::flushOffsUntil(juce::MidiBuffer& out, juce::int64 unti
     }
 }
 
-void RitmarijumProcessor::flushAllOffs(juce::MidiBuffer& out)
+void RitmariumProcessor::flushAllOffs(juce::MidiBuffer& out)
 {
     for (const auto& p : pendingOffs)
         out.addEvent(juce::MidiMessage::noteOff(kMidiChannel, p.note), 0);
     pendingOffs.clear();
 }
 
-void RitmarijumProcessor::addNote(juce::MidiBuffer& out, int note, int velocity, int sample, int lengthSamples)
+void RitmariumProcessor::addNote(juce::MidiBuffer& out, int note, int velocity, int sample, int lengthSamples)
 {
     // Ako ista nota još zvuči, prvo je ugasi, da kasni note-off ne bi prekinuo novu notu.
     for (auto it = pendingOffs.begin(); it != pendingOffs.end();) {
@@ -187,7 +187,7 @@ void RitmarijumProcessor::addNote(juce::MidiBuffer& out, int note, int velocity,
         out.addEvent(juce::MidiMessage::noteOff(kMidiChannel, note), sample);
 }
 
-void RitmarijumProcessor::processBlock(juce::AudioBuffer<float>& buffer, juce::MidiBuffer& midi)
+void RitmariumProcessor::processBlock(juce::AudioBuffer<float>& buffer, juce::MidiBuffer& midi)
 {
     juce::ScopedNoDenormals noDenormals;
     buffer.clear();
@@ -279,20 +279,20 @@ void RitmarijumProcessor::processBlock(juce::AudioBuffer<float>& buffer, juce::M
     midi.swapWith(outBuffer);
 }
 
-juce::AudioProcessorEditor* RitmarijumProcessor::createEditor()
+juce::AudioProcessorEditor* RitmariumProcessor::createEditor()
 {
     // Faza 1: generički editor s parametrima. Radijalni sekvencer dolazi u fazi 5.
     return new juce::GenericAudioProcessorEditor(*this);
 }
 
-void RitmarijumProcessor::getStateInformation(juce::MemoryBlock& destData)
+void RitmariumProcessor::getStateInformation(juce::MemoryBlock& destData)
 {
     const auto state = apvts.copyState();
     if (auto xml = state.createXml())
         copyXmlToBinary(*xml, destData);
 }
 
-void RitmarijumProcessor::setStateInformation(const void* data, int sizeInBytes)
+void RitmariumProcessor::setStateInformation(const void* data, int sizeInBytes)
 {
     if (auto xml = getXmlFromBinary(data, sizeInBytes))
         if (xml->hasTagName(apvts.state.getType()))
@@ -301,5 +301,5 @@ void RitmarijumProcessor::setStateInformation(const void* data, int sizeInBytes)
 
 juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter()
 {
-    return new RitmarijumProcessor();
+    return new RitmariumProcessor();
 }
