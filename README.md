@@ -98,15 +98,26 @@ xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/Ritmarium.vst3
 
 Promjene udaraca, koraka, rotacije, ciklusa i seeda primjenjuju se **na sljedećoj granici ciklusa**. Uključivanje, nota, velocity i vjerojatnost primjenjuju se odmah.
 
-Zadane note: Dum 36, Tak 38, Slap 40, Ghost 42, Temelj 44, Kontra 46, Tekstura 48.
+Zadane note (Bitwig označava note tako da je MIDI 60 = C3, pa je 36 = C1, prvi pad Drum Machinea):
+
+| Uloga | MIDI broj | Nota u Bitwigu | Pad u Drum Machineu |
+|---|---|---|---|
+| Dum | 36 | C1 | 1 |
+| Tak | 38 | D1 | 3 |
+| Slap | 40 | E1 | 5 |
+| Ghost | 42 | F#1 | 7 |
+| Temelj | 44 | G#1 | 9 |
+| Kontra | 46 | A#1 | 11 |
+| Tekstura | 48 | C2 | 13 |
+
+Broj pada vrijedi kad mreža Drum Machinea počinje od C1, što je zadano. Neke klavijature i drugi programi istu notu 36 prikazuju kao C2 (gdje je 60 = C4), ali MIDI broj je uvijek isti.
 
 ## Popis za provjeru (faza 1)
 
-- [ ] Testovi jezgre prolaze (`ctest`).
-- [ ] Bitwig 6.1.4 (MacBook Air): CLAP i VST3 se učitavaju u Note FX slot.
-- [ ] Zadani 7/8 ritam svira sinkrono s metronomom, bez pomaka nakon više minuta.
-- [ ] Loop u aranžeru: ritam ostaje poravnat nakon skoka natrag.
-- [ ] Promjena „Ciklus (pulsevi)" usred reprodukcije čeka kraj ciklusa.
+- [x] Testovi jezgre prolaze (`ctest`).
+- [x] Zadani 7/8 ritam svira sinkrono s metronomom, bez pomaka nakon više minuta.
+- [ - ] Loop u aranžeru: ritam ostaje poravnat nakon skoka natrag.
+- [x] Promjena „Ciklus (pulsevi)" usred reprodukcije čeka kraj ciklusa.
 - [ ] Bitwig LFO/Random modulator na vjerojatnosti i udarcima radi.
 - [ ] Spremanje i ponovno otvaranje projekta čuva sve parametre.
 - [ ] Bitwig 5 (iMac 2013, Catalina): učitavanje i reprodukcija; opterećenje CPU-a zanemarivo.
